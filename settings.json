@@ -1,0 +1,45 @@
+{
+    // Look and feel (Deep Forest is in themes/deep-forest.json)
+    "theme": "Deep Forest",
+    "buffer_font_family": "Cascadia Code",
+    "buffer_font_size": 15,
+    "ui_font_size": 16,
+    "base_keymap": "VSCode",
+
+    // Editing
+    "autosave": "on_focus_change",
+    "format_on_save": "on",
+    "soft_wrap": "editor_width",
+    "tab_size": 4,
+    "line_ending": "prefer_lf",
+    "inlay_hints": { "enabled": true },
+    "diagnostics": { "inline": { "enabled": true } },
+    "tabs": { "file_icons": true, "git_status": true },
+
+    // Privacy
+    "telemetry": { "diagnostics": false, "metrics": false },
+    "redact_private_values": true,
+    "edit_predictions": { "allow_data_collection": "no" },
+
+    // Terminal (needs PowerShell 7; on Linux, remove "shell" to use your own)
+    "terminal": {
+        "shell": { "program": "pwsh" },
+        "env": { "EDITOR": "zed --wait" },
+    },
+
+    "languages": {
+        "C": { "format_on_save": "on", "tab_size": 2 },
+    },
+    "lsp": {
+        "clangd": {
+            "binary": {
+                "arguments": [
+                    "--background-index",
+                    "--clang-tidy",
+                    "--fallback-style=Google",
+                    "--query-driver=C:/msys64/ucrt64/bin/*,/usr/bin/*",
+                ],
+            },
+        },
+    },
+}
