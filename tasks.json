@@ -4,7 +4,7 @@
 [
     // ---------- Windows ----------
     {
-        "label": "CMake: new C project",
+        "label": "CMake: Generate file",
         "command": "if (Test-Path CMakeLists.txt) { 'CMakeLists.txt already exists, nothing changed.' } else { $v = [regex]::Match((cmake --version)[0], '\\d+\\.\\d+').Value; Set-Content CMakeLists.txt \"cmake_minimum_required(VERSION $v)\", 'project(app LANGUAGES C)', '', 'set(CMAKE_C_STANDARD 23)', 'set(CMAKE_C_STANDARD_REQUIRED ON)', 'set(CMAKE_EXPORT_COMPILE_COMMANDS ON)', '', '# add_executable(app )', '# add_library(mylib )', '# target_include_directories(app PRIVATE )' }",
         "shell": {
             "with_arguments": { "program": "pwsh", "args": ["-NoProfile"] },
@@ -13,8 +13,20 @@
         "reveal": "always",
     },
     {
-        "label": "CMake: build and run",
+        "label": "CMake: Build and Run",
         "command": "$log = if (-not (Test-Path build/build.ninja)) { cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1 }; if (Test-Path build/build.ninja) { $log = cmake --build build 2>&1; if ($LASTEXITCODE -eq 0) { ./build/app; exit $LASTEXITCODE } }; $log; exit 1",
+        "shell": {
+            "with_arguments": { "program": "pwsh", "args": ["-NoProfile"] },
+        },
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "save": "all",
+        "reveal": "always",
+        "show_summary": false,
+        "show_command": false,
+    },
+    {
+        "label": "CMake: Build Clean",
+        "command": "if (-not (Test-Path CMakeLists.txt)) { 'No CMakeLists.txt here.'; exit 1 }; if (Test-Path build) { Remove-Item build -Recurse -Force -ErrorAction Stop }; $log = cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1; if ($LASTEXITCODE -eq 0) { $log = cmake --build build 2>&1 }; if ($LASTEXITCODE -eq 0) { 'Clean build finished.' } else { $log; exit 1 }",
         "shell": {
             "with_arguments": { "program": "pwsh", "args": ["-NoProfile"] },
         },
@@ -27,8 +39,8 @@
 
     // ---------- Linux (bash, fish and zsh users) ----------
     // {
-    //   "label": "CMake: new C project",
-    //   "command": "if [ -e CMakeLists.txt ]; then echo 'CMakeLists.txt already exists, nothing changed.'; else v=$(cmake --version | head -n 1 | grep -oE '[0-9]+\\.[0-9]+' | head -n 1); printf '%s\\n' \"cmake_minimum_required(VERSION $v)\" 'project(app LANGUAGES C)' '' 'set(CMAKE_C_STANDARD 23)' 'set(CMAKE_C_STANDARD_REQUIRED ON)' 'set(CMAKE_EXPORT_COMPILE_COMMANDS ON)' '' '# add_executable(app )' '# add_library(mylib )' '# target_include_directories(app PRIVATE )' > CMakeLists.txt; fi",
+    //   "label": "CMake: Generate file",
+    //   "command": "if [ -e CMakeLists.txt ]; then echo 'CMakeLists.txt already exists, nothing changed.'; else v=$(cmake --version | grep -oE '[0-9]+\\.[0-9]+' | head -n 1); printf '%s\\n' \"cmake_minimum_required(VERSION $v)\" 'project(app LANGUAGES C)' '' 'set(CMAKE_C_STANDARD 23)' 'set(CMAKE_C_STANDARD_REQUIRED ON)' 'set(CMAKE_EXPORT_COMPILE_COMMANDS ON)' '' '# add_executable(app )' '# add_library(mylib )' '# target_include_directories(app PRIVATE )' > CMakeLists.txt; fi",
     //   "shell": { "program": "sh" },
     //   "cwd": "$ZED_WORKTREE_ROOT",
     //   "reveal": "always"
@@ -36,6 +48,16 @@
     // {
     //   "label": "CMake: build and run",
     //   "command": "if [ ! -f build/build.ninja ]; then log=$(cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1) || { printf '%s\\n' \"$log\"; exit 1; }; fi; log=$(cmake --build build 2>&1) || { printf '%s\\n' \"$log\"; exit 1; }; ./build/app",
+    //   "shell": { "program": "sh" },
+    //   "cwd": "$ZED_WORKTREE_ROOT",
+    //   "save": "all",
+    //   "reveal": "always",
+    //   "show_summary": false,
+    //   "show_command": false
+    // },
+    // {
+    //   "label": "CMake: build clean",
+    //   "command": "[ -f CMakeLists.txt ] || { echo 'No CMakeLists.txt here.'; exit 1; }; rm -rf build || exit 1; log=$(cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug 2>&1 && cmake --build build 2>&1) || { printf '%s\\n' \"$log\"; exit 1; }; echo 'Clean build finished.'",
     //   "shell": { "program": "sh" },
     //   "cwd": "$ZED_WORKTREE_ROOT",
     //   "save": "all",
