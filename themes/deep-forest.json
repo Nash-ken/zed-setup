@@ -1,0 +1,158 @@
+{
+    "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+    "name": "Deep Forest",
+    "author": "zed-setup",
+    "themes": [
+        {
+            "name": "Deep Forest",
+            "appearance": "dark",
+            "style": {
+                "background": "#020e0f",
+                "editor.background": "#031314",
+                "editor.gutter.background": "#031314",
+                "editor.foreground": "#b4c9bb",
+                "surface.background": "#071d1a",
+                "elevated_surface.background": "#071d1a",
+                "panel.background": "#020e0f",
+                "status_bar.background": "#020e0f",
+                "title_bar.background": "#020e0f",
+                "title_bar.inactive_background": "#020e0f",
+                "toolbar.background": "#031314",
+                "tab_bar.background": "#020e0f",
+                "tab.inactive_background": "#020e0f",
+                "tab.active_background": "#031314",
+                "border": "#163832",
+                "border.variant": "#0f302b",
+                "border.focused": "#8fd3c1",
+                "border.selected": "#235347",
+                "element.background": "#071d1a",
+                "element.hover": "#163832",
+                "element.active": "#235347",
+                "element.selected": "#235347",
+                "ghost_element.hover": "#163832",
+                "ghost_element.active": "#235347",
+                "ghost_element.selected": "#235347",
+                "text": "#b4c9bb",
+                "text.muted": "#8eb69b",
+                "text.placeholder": "#557d69",
+                "text.disabled": "#557d69",
+                "text.accent": "#8fd3c1",
+                "icon": "#b4c9bb",
+                "icon.muted": "#8eb69b",
+                "icon.accent": "#8fd3c1",
+                "editor.line_number": "#557d69",
+                "editor.active_line_number": "#b4c9bb",
+                "editor.active_line.background": "#071d1a",
+                "editor.wrap_guide": "#12332e",
+                "editor.active_wrap_guide": "#163832",
+                "editor.indent_guide": "#12332e",
+                "editor.indent_guide_active": "#235347",
+                "search.match_background": "#f2d59b44",
+                "scrollbar.thumb.background": "#557d6955",
+                "scrollbar.track.background": "#031314",
+                "error": "#f59aaa",
+                "warning": "#f2d59b",
+                "info": "#8fd3c1",
+                "success": "#b7e4a0",
+                "hint": "#557d69",
+                "created": "#b7e4a0",
+                "modified": "#f2d59b",
+                "deleted": "#f59aaa",
+                "conflict": "#f7bb95",
+                "ignored": "#557d69",
+                "error.background": "#2a191c",
+                "warning.background": "#29241a",
+                "info.background": "#0d2f2d",
+                "terminal.background": "#031314",
+                "terminal.foreground": "#b4c9bb",
+                "players": [
+                    {
+                        "cursor": "#b4c9bb",
+                        "background": "#8fd3c1",
+                        "selection": "#8fd3c133"
+                    }
+                ],
+                "terminal.ansi.black": "#071d1a",
+                "terminal.ansi.bright_black": "#557d69",
+                "terminal.ansi.red": "#f59aaa",
+                "terminal.ansi.bright_red": "#f59aaa",
+                "terminal.ansi.green": "#b7e4a0",
+                "terminal.ansi.bright_green": "#b7e4a0",
+                "terminal.ansi.yellow": "#f2d59b",
+                "terminal.ansi.bright_yellow": "#f2d59b",
+                "terminal.ansi.blue": "#8fd3c1",
+                "terminal.ansi.bright_blue": "#8fd3c1",
+                "terminal.ansi.magenta": "#6fcf97",
+                "terminal.ansi.bright_magenta": "#6fcf97",
+                "terminal.ansi.cyan": "#a6e3d0",
+                "terminal.ansi.bright_cyan": "#a6e3d0",
+                "terminal.ansi.white": "#b4c9bb",
+                "terminal.ansi.bright_white": "#b4c9bb",
+                "syntax": {
+                    "comment": {
+                        "color": "#557565",
+                        "font_style": "italic"
+                    },
+                    "comment.doc": {
+                        "color": "#557565",
+                        "font_style": "italic"
+                    },
+                    "keyword": {
+                        "color": "#4fcf8e"
+                    },
+                    "preproc": {
+                        "color": "#4fcf8e"
+                    },
+                    "function": {
+                        "color": "#6fb3d9"
+                    },
+                    "constructor": {
+                        "color": "#6fb3d9"
+                    },
+                    "type": {
+                        "color": "#4fc1a6"
+                    },
+                    "enum": {
+                        "color": "#4fc1a6"
+                    },
+                    "string": {
+                        "color": "#a9cc85"
+                    },
+                    "number": {
+                        "color": "#e3a187"
+                    },
+                    "boolean": {
+                        "color": "#e3a187"
+                    },
+                    "constant": {
+                        "color": "#e3a187"
+                    },
+                    "string.escape": {
+                        "color": "#8fd6de"
+                    },
+                    "label": {
+                        "color": "#8fd6de"
+                    },
+                    "attribute": {
+                        "color": "#8fd6de"
+                    },
+                    "variable": {
+                        "color": "#b4c9bb"
+                    },
+                    "property": {
+                        "color": "#b4c9bb"
+                    },
+                    "operator": {
+                        "color": "#739483"
+                    },
+                    "punctuation": {
+                        "color": "#739483"
+                    },
+                    "variable.parameter": {
+                        "color": "#a9c9d6"
+                    }
+                }
+            }
+        }
+    ]
+}
